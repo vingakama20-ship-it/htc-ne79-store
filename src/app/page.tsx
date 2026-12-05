@@ -103,11 +103,11 @@ const [submitError, setSubmitError] = useState<string | null>(null);
     notes: "",
   });
 
-  const currentPrice = 5500;
-  const oldPrice = 7020;
+  const currentPrice = 4000;
+  const oldPrice = 5500;
 
   const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+  e.preventDefault(); if (isSubmitting || submittedOrder) return;
   setSubmitError(null);
 
   if (!form.fullName.trim() || !form.phone.trim() || !form.email.trim()) {
@@ -503,11 +503,16 @@ const [submitError, setSubmitError] = useState<string | null>(null);
               </div>
 
               <button
-                type="submit"
-                className="w-full rounded-xl bg-[#2563EB] py-3.5 text-sm font-bold text-white transition hover:bg-[#1D4ED8]"
-              >
-                تأكيد طلب الشراء
-              </button>
+  type="submit"
+  disabled={isSubmitting || Boolean(submittedOrder)}
+  className="w-full rounded-xl bg-[#2563EB] py-3.5 text-sm font-bold text-white transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-50"
+>
+  {submittedOrder
+    ? "تم تسجيل الطلب بنجاح"
+    : isSubmitting
+    ? "جاري تسجيل الطلب..."
+    : "تأكيد طلب الشراء"}
+</button>
             </form>
 
             {submittedOrder && (
@@ -535,4 +540,4 @@ const [submitError, setSubmitError] = useState<string | null>(null);
       </section>
     </main>
   );
-}
+}        
